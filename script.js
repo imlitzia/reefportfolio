@@ -5,17 +5,6 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-const socialProfiles = {
-  github: "https://github.com/",
-  linkedin: "https://www.linkedin.com/"
-};
-
-const githubLink = document.getElementById("githubLink");
-const linkedinLink = document.getElementById("linkedinLink");
-
-if (githubLink) githubLink.href = socialProfiles.github;
-if (linkedinLink) linkedinLink.href = socialProfiles.linkedin;
-
 const translations = {
   en: {
     nav_experience: "Experience",
