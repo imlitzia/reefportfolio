@@ -477,6 +477,21 @@ ul {
   margin: 0 0 0.5rem;
 }
 
+.live-title {
+  margin: 2.4rem 0 1.4rem;
+  font-size: 1.5rem;
+}
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1.4rem;
+}
+
+.live-grid .project-card {
+  margin-bottom: 0;
+}
+
 /* ---------- Education ---------- */
 
 .edu-card {

@@ -70,6 +70,8 @@ const translations = {
     footer_text: "©",
     footer_built: "Built for GitHub Pages.",
     project_view_details: "View project details →",
+    project_view_live: "Open live site ↗",
+    live_projects_title: "Live Projects",
     project_back: "← Back to Projects",
     project_highlights_title: "Highlights"
   },
@@ -132,6 +134,8 @@ const translations = {
     footer_text: "©",
     footer_built: "GitHub Pages向けに構築。",
     project_view_details: "プロジェクト詳細を見る →",
+    project_view_live: "サイトを開く ↗",
+    live_projects_title: "公開中のプロジェクト",
     project_back: "← プロジェクト一覧に戻る",
     project_highlights_title: "ハイライト"
   }
@@ -274,6 +278,109 @@ const projectDetails = {
   }
 };
 
+// Live projects: public repositories that have GitHub Pages deployed.
+// New ones appear automatically. Add an entry here to give a repo a nicer
+// title, description and icon; add its name to hiddenRepos to leave it out.
+const githubUser = "imlitzia";
+const hiddenRepos = ["reefportfolio", `${githubUser}.github.io`];
+
+const liveProjectInfo = {
+  bookme: {
+    title: "SlotSync",
+    stack: "HTML • JavaScript • Google Calendar",
+    visual: "audio",
+    icon: "M10 14h44v40H10zM10 26h44M22 8v10M42 8v10M23 40l7 7 12-13",
+    en: "Appointment booking page that shows live availability from Google Calendar and prevents double bookings.",
+    ja: "Googleカレンダーの空き状況をリアルタイムに表示し、二重予約を防ぐ予約ページ。"
+  },
+  DayMark: {
+    title: "Daymark AI",
+    stack: "HTML • JavaScript • Google Calendar",
+    visual: "vision",
+    icon: "M10 18l5 5 9-10M32 18h22M10 34l5 5 9-10M32 34h22M10 50l5 5 9-10M32 50h22",
+    en: "Personal planner that brings calendar, tasks, payments and habits together, with Google Calendar sync.",
+    ja: "カレンダー、タスク、支払い、習慣をまとめて管理できるプランナー。Googleカレンダーと同期可能。"
+  },
+  "Receipt-Book": {
+    title: "Receipt Book",
+    stack: "JavaScript • PaddleOCR • Google Sheets",
+    visual: "iot",
+    icon: "M14 8h36v48l-6-5-6 5-6-5-6 5-6-5-6 5zM23 21h18M23 32h18",
+    en: "Expense tracker that scans receipts on the device itself and can sync through your own Google Sheet.",
+    ja: "端末上でレシートを読み取る家計簿アプリ。自分のGoogleスプレッドシートと同期可能。"
+  },
+  "JLPT-N2-Flashcards": {
+    title: "JLPT Flashcards",
+    stack: "HTML • JavaScript • Python",
+    visual: "ml",
+    icon: "M8 20h36v34H8zM18 20V10h38v34H44M18 32h16M18 42h10",
+    en: "Flashcards for JLPT N2 and N1 vocabulary, with starred words, shuffle and review of missed words.",
+    ja: "JLPT N2・N1の単語学習用フラッシュカード。スター付け、シャッフル、間違えた単語の復習に対応。"
+  },
+  rosaria: {
+    title: "ROSARIA",
+    stack: "HTML • JavaScript",
+    visual: "audio",
+    icon: "M32 6l7 19 19 7-19 7-7 19-7-19-19-7 19-7z",
+    en: "Fan-made character summon simulator with card tiers, a collection to complete and account sign-in.",
+    ja: "カードのランクやコレクション、アカウント機能を備えたファンメイドのキャラクター召喚シミュレーター。"
+  }
+};
+
+// Shown immediately, and kept if the GitHub API cannot be reached.
+let liveRepos = Object.keys(liveProjectInfo).map((name) => ({ name }));
+
+function createLiveCard(repo, lang) {
+  const info = Object.hasOwn(liveProjectInfo, repo.name) ? liveProjectInfo[repo.name] : {};
+  const card = document.createElement("a");
+  card.className = "project-card";
+  card.href = `https://${githubUser}.github.io/${encodeURIComponent(repo.name)}/`;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+  card.innerHTML = `
+    <div class="project-visual" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5"
+        stroke-linecap="round" stroke-linejoin="round"><path /></svg>
+    </div>
+    <div class="project-body">
+      <h3></h3>
+      <p class="stack"></p>
+      <p class="live-description"></p>
+      <span class="project-link-label"></span>
+    </div>`;
+
+  card.querySelector(".project-visual").classList.add(`project-visual-${info.visual || "vision"}`);
+  card.querySelector("path").setAttribute("d", info.icon || "M22 18L8 32l14 14M42 18l14 14-14 14M36 12l-8 40");
+  card.querySelector("h3").textContent = info.title || repo.name.replace(/[-_]+/g, " ");
+  card.querySelector(".stack").textContent = info.stack || repo.language || "Web";
+  card.querySelector(".live-description").textContent = info[lang] || repo.description || "";
+  card.querySelector(".project-link-label").textContent = translations[lang].project_view_live;
+  return card;
+}
+
+function renderLiveProjects(lang) {
+  const grid = document.getElementById("liveProjects");
+  if (!grid) return;
+  grid.replaceChildren(...liveRepos.map((repo) => createLiveCard(repo, lang)));
+}
+
+async function loadLiveProjects() {
+  if (!document.getElementById("liveProjects")) return;
+  try {
+    const response = await fetch(`https://api.github.com/users/${githubUser}/repos?per_page=100&sort=pushed`);
+    if (!response.ok) return;
+    const repos = await response.json();
+    const deployed = repos.filter((repo) => repo.has_pages && !hiddenRepos.includes(repo.name));
+    // Described projects keep their order above; new ones follow.
+    const order = Object.keys(liveProjectInfo);
+    const rank = (repo) => (order.includes(repo.name) ? order.indexOf(repo.name) : order.length);
+    liveRepos = deployed.sort((a, b) => rank(a) - rank(b));
+    renderLiveProjects(document.documentElement.lang === "ja" ? "ja" : "en");
+  } catch {
+    // Offline or blocked: keep the list already on the page.
+  }
+}
+
 const projectId = new URLSearchParams(window.location.search).get("id");
 
 function renderProjectDetail(lang) {
@@ -338,6 +445,7 @@ function applyLanguage(lang) {
   });
 
   renderProjectDetail(lang);
+  renderLiveProjects(lang);
 
   if (langToggle) {
     langToggle.textContent = lang === "en" ? "日本語" : "English";
@@ -348,6 +456,7 @@ function applyLanguage(lang) {
 
 const savedLang = localStorage.getItem("portfolio_lang") || "en";
 applyLanguage(savedLang);
+loadLiveProjects();
 
 if (langToggle) {
   langToggle.addEventListener("click", () => {
