@@ -74,6 +74,15 @@ const translations = {
     live_projects_title: "Live Projects",
     music_mute: "Mute music",
     music_unmute: "Play music",
+    theme_to_dark: "Switch to dark theme",
+    theme_to_light: "Switch to light theme",
+    welcome_eyebrow: "Welcome",
+    welcome_title: "Hello, nice to meet you!",
+    welcome_intro:
+      "I'm Aarif, a Computer Science student who builds web apps, AI tools and VR research. Thanks for stopping by. Here are a few projects you can try live right now — please check them out!",
+    welcome_enter: "Enter portfolio",
+    welcome_see_all: "See all projects",
+    welcome_note: "Music starts when you enter. Mute it anytime with the speaker button.",
     project_back: "← Back to Projects",
     project_highlights_title: "Highlights"
   },
@@ -140,6 +149,15 @@ const translations = {
     live_projects_title: "公開中のプロジェクト",
     music_mute: "音楽をミュート",
     music_unmute: "音楽を再生",
+    theme_to_dark: "ダークテーマに切り替え",
+    theme_to_light: "ライトテーマに切り替え",
+    welcome_eyebrow: "ようこそ",
+    welcome_title: "こんにちは、はじめまして！",
+    welcome_intro:
+      "コンピュータサイエンスを学びながら、Webアプリ、AIツール、VR研究に取り組んでいるアーリフです。ご訪問ありがとうございます。今すぐ試せる公開中のプロジェクトをいくつか紹介しますので、ぜひご覧ください！",
+    welcome_enter: "ポートフォリオを見る",
+    welcome_see_all: "すべてのプロジェクト",
+    welcome_note: "入ると音楽が流れます。スピーカーボタンでいつでもミュートできます。",
     project_back: "← プロジェクト一覧に戻る",
     project_highlights_title: "ハイライト"
   }
@@ -289,6 +307,14 @@ const githubUser = "imlitzia";
 const hiddenRepos = ["reefportfolio", `${githubUser}.github.io`];
 
 const liveProjectInfo = {
+  "fitness-trainer-web": {
+    title: "Fitness Trainer",
+    stack: "JavaScript • Pose Estimation • Computer Vision",
+    visual: "ml",
+    icon: "M6 26v12M12 20v24M52 20v24M58 26v12M12 32h40",
+    en: "Browser-based workout coach that tracks your pose to count reps, score form and spot fatigue. Nothing is uploaded.",
+    ja: "姿勢推定でレップ数を数え、フォームと疲労を評価するブラウザ上のトレーニングコーチ。映像はアップロードされません。"
+  },
   bookme: {
     title: "SlotSync",
     stack: "HTML • JavaScript • Google Calendar",
@@ -379,7 +405,9 @@ async function loadLiveProjects() {
     const order = Object.keys(liveProjectInfo);
     const rank = (repo) => (order.includes(repo.name) ? order.indexOf(repo.name) : order.length);
     liveRepos = deployed.sort((a, b) => rank(a) - rank(b));
-    renderLiveProjects(document.documentElement.lang === "ja" ? "ja" : "en");
+    const lang = document.documentElement.lang === "ja" ? "ja" : "en";
+    renderLiveProjects(lang);
+    renderWelcomeProjects(lang);
   } catch {
     // Offline or blocked: keep the list already on the page.
   }
@@ -450,6 +478,8 @@ function applyLanguage(lang) {
 
   renderProjectDetail(lang);
   renderLiveProjects(lang);
+  renderWelcomeProjects(lang);
+  updateThemeButton();
   updateMusicButton();
 
   if (langToggle) {
@@ -507,6 +537,10 @@ function setupMusicGain() {
 
 function startMusic() {
   if (musicMuted) return;
+  if (!music.paused) {
+    fadeMusic(musicVolume); // Already playing (or fading out): bring it back up.
+    return;
+  }
   setupMusicGain();
   if (musicGain && musicGain.context.state === "suspended") musicGain.context.resume();
   setMusicLevel(0);
@@ -564,6 +598,87 @@ window.addEventListener("pagehide", () => {
 });
 
 startMusic(); // Plays straight away if the browser allows it.
+
+// Theme: light or dark, saved per browser. The <head> script applies it early.
+const themeToggle = document.getElementById("themeToggle");
+
+function updateThemeButton() {
+  if (!themeToggle) return;
+  const lang = document.documentElement.lang === "ja" ? "ja" : "en";
+  const dark = document.documentElement.dataset.theme === "dark";
+  const label = translations[lang][dark ? "theme_to_light" : "theme_to_dark"];
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("portfolio_theme", next);
+    updateThemeButton();
+  });
+}
+
+// Welcome pop-up: shown once per visit (browser session) on the home page.
+// Closing it counts as an interaction, so the music can start right then.
+const welcomeDialog = document.getElementById("welcomeDialog");
+
+function renderWelcomeProjects(lang) {
+  const list = document.getElementById("welcomeProjects");
+  if (!list) return;
+  list.replaceChildren(
+    ...liveRepos.map((repo) => {
+      const card = createLiveCard(repo, lang);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = card.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "welcome-project";
+      const icon = card.querySelector(".project-visual");
+      icon.className = icon.className.replace("project-visual", "welcome-icon");
+      const text = document.createElement("span");
+      text.className = "welcome-project-text";
+      const title = document.createElement("strong");
+      title.textContent = card.querySelector("h3").textContent;
+      const desc = document.createElement("span");
+      desc.textContent = card.querySelector(".live-description").textContent;
+      text.append(title, desc);
+      const arrow = document.createElement("span");
+      arrow.className = "welcome-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(icon, text, arrow);
+      item.append(link);
+      return item;
+    })
+  );
+}
+
+if (welcomeDialog && typeof welcomeDialog.showModal === "function") {
+  const onWelcomeClosed = () => {
+    document.body.classList.remove("welcome-open");
+    startMusic();
+  };
+  const closeWelcome = () => {
+    if (welcomeDialog.open) welcomeDialog.close();
+    onWelcomeClosed();
+  };
+  document.getElementById("welcomeEnter").addEventListener("click", closeWelcome);
+  document.getElementById("welcomeClose").addEventListener("click", closeWelcome);
+  document.getElementById("welcomeProjectsLink").addEventListener("click", closeWelcome);
+  welcomeDialog.addEventListener("click", (event) => {
+    if (event.target === welcomeDialog) closeWelcome(); // click on the blurred backdrop
+  });
+  welcomeDialog.addEventListener("close", onWelcomeClosed); // also covers the Esc key
+
+  if (!sessionStorage.getItem("portfolio_welcome_seen")) {
+    sessionStorage.setItem("portfolio_welcome_seen", "true");
+    document.body.classList.add("welcome-open");
+    welcomeDialog.showModal();
+  }
+}
 
 const savedLang = localStorage.getItem("portfolio_lang") || "en";
 applyLanguage(savedLang);
