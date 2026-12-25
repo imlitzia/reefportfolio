@@ -711,6 +711,49 @@ ul {
   margin-bottom: 0;
 }
 
+/* ---------- Background music toggle ---------- */
+
+.music-toggle {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.06);
+  border-color: var(--accent);
+}
+
+.music-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.music-toggle .icon-off,
+.music-toggle.is-muted .icon-on {
+  display: none;
+}
+
+.music-toggle.is-muted .icon-off {
+  display: block;
+}
+
+.music-toggle.is-muted {
+  color: var(--muted, #8a7f78);
+}
+
 /* ---------- Scroll arrival animation ---------- */
 
 @keyframes scrollArrival {

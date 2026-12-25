@@ -72,6 +72,8 @@ const translations = {
     project_view_details: "View project details →",
     project_view_live: "Open live site ↗",
     live_projects_title: "Live Projects",
+    music_mute: "Mute music",
+    music_unmute: "Play music",
     project_back: "← Back to Projects",
     project_highlights_title: "Highlights"
   },
@@ -136,6 +138,8 @@ const translations = {
     project_view_details: "プロジェクト詳細を見る →",
     project_view_live: "サイトを開く ↗",
     live_projects_title: "公開中のプロジェクト",
+    music_mute: "音楽をミュート",
+    music_unmute: "音楽を再生",
     project_back: "← プロジェクト一覧に戻る",
     project_highlights_title: "ハイライト"
   }
@@ -446,6 +450,7 @@ function applyLanguage(lang) {
 
   renderProjectDetail(lang);
   renderLiveProjects(lang);
+  updateMusicButton();
 
   if (langToggle) {
     langToggle.textContent = lang === "en" ? "日本語" : "English";
@@ -453,6 +458,112 @@ function applyLanguage(lang) {
 
   localStorage.setItem("portfolio_lang", lang);
 }
+
+// Background music: loops at 30% volume, fades in, and remembers mute.
+// Browsers only allow sound after the visitor interacts with the page,
+// so playback starts on the first click, tap or key press.
+const musicVolume = 0.3;
+const musicFadeMs = 3000;
+const musicButton = document.getElementById("musicToggle");
+const music = new Audio("./assets/audio/background-music.mp3");
+music.loop = true;
+music.preload = "none";
+
+let musicMuted = localStorage.getItem("portfolio_music_muted") === "true";
+let musicGain = null; // Web Audio gain, so the volume also applies on iPhone
+let fadeTimer = 0;
+
+function setMusicLevel(level) {
+  if (musicGain) musicGain.gain.value = level;
+  else music.volume = level;
+}
+
+function getMusicLevel() {
+  return musicGain ? musicGain.gain.value : music.volume;
+}
+
+function fadeMusic(target, done) {
+  clearInterval(fadeTimer);
+  const start = getMusicLevel();
+  const startTime = Date.now();
+  fadeTimer = setInterval(() => {
+    const t = Math.min((Date.now() - startTime) / musicFadeMs, 1);
+    setMusicLevel(start + (target - start) * t);
+    if (t < 1) return;
+    clearInterval(fadeTimer);
+    if (done) done();
+  }, 50);
+}
+
+function setupMusicGain() {
+  // Web Audio cannot read local files, so opening index.html from disk
+  // falls back to the element's own volume.
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (musicGain || !AudioCtx || location.protocol === "file:") return;
+  const context = new AudioCtx();
+  musicGain = context.createGain();
+  context.createMediaElementSource(music).connect(musicGain).connect(context.destination);
+}
+
+function startMusic() {
+  if (musicMuted) return;
+  setupMusicGain();
+  if (musicGain && musicGain.context.state === "suspended") musicGain.context.resume();
+  setMusicLevel(0);
+  const resumeAt = Number(sessionStorage.getItem("portfolio_music_time"));
+  if (resumeAt && music.currentTime === 0) music.currentTime = resumeAt;
+  music
+    .play()
+    .then(() => fadeMusic(musicVolume))
+    .catch(() => {}); // Still blocked: the next interaction tries again.
+}
+
+function stopMusic() {
+  fadeMusic(0, () => {
+    if (musicMuted) music.pause();
+  });
+}
+
+function updateMusicButton() {
+  if (!musicButton) return;
+  const lang = document.documentElement.lang === "ja" ? "ja" : "en";
+  musicButton.classList.toggle("is-muted", musicMuted);
+  musicButton.setAttribute("aria-pressed", String(musicMuted));
+  const label = translations[lang][musicMuted ? "music_unmute" : "music_mute"];
+  musicButton.setAttribute("aria-label", label);
+  musicButton.title = label;
+}
+
+if (musicButton) {
+  musicButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    musicMuted = !musicMuted;
+    localStorage.setItem("portfolio_music_muted", String(musicMuted));
+    updateMusicButton();
+    if (musicMuted) stopMusic();
+    else startMusic();
+  });
+}
+
+const firstInteraction = () => {
+  if (!music.paused || musicMuted) return;
+  startMusic();
+};
+["pointerdown", "keydown", "touchend"].forEach((type) =>
+  document.addEventListener(type, firstInteraction)
+);
+music.addEventListener("playing", () =>
+  ["pointerdown", "keydown", "touchend"].forEach((type) =>
+    document.removeEventListener(type, firstInteraction)
+  )
+);
+
+// Carry on from the same spot when moving between pages.
+window.addEventListener("pagehide", () => {
+  sessionStorage.setItem("portfolio_music_time", String(music.currentTime));
+});
+
+startMusic(); // Plays straight away if the browser allows it.
 
 const savedLang = localStorage.getItem("portfolio_lang") || "en";
 applyLanguage(savedLang);
