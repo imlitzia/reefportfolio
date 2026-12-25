@@ -31,6 +31,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build music playlist
+        # Lists every song in assets/audio (skipping exact duplicates) so the
+        # site can shuffle them. Add or remove songs there and push.
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          folder = pathlib.Path("assets/audio")
+          songs = sorted(
+              (p for p in folder.iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".ogg", ".wav", ".aac"}),
+              key=lambda p: (p.name == "background-music.mp3", p.name.lower()),
+          )
+          seen, playlist = set(), []
+          for song in songs:
+              digest = hashlib.md5(song.read_bytes()).hexdigest()
+              if digest not in seen:
+                  seen.add(digest)
+                  playlist.append(song.name)
+          (folder / "playlist.json").write_text(json.dumps(playlist, ensure_ascii=False, indent=2) + "\n")
+          print("Playlist:", playlist)
+          PY
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

@@ -15,13 +15,13 @@ const translations = {
     tagline: "Computer Science • UX • VR • AI",
     hero_title: "Building human-centered products with code, design, and immersive tech.",
     hero_intro:
-      "I am Aarif Suksai, a Computer Science student at Shibaura Institute of Technology. I create modern web experiences, AI-powered tools, and VR research prototypes that improve how people interact and communicate.",
+      "I am Aarif Suksai, a Master's student in Computer Science at Shibaura Institute of Technology. I create modern web experiences, AI-powered tools, and VR research prototypes that improve how people interact and communicate.",
     hero_cta_work: "Explore Work",
     hero_cta_contact: "Get In Touch",
-    profile_role: "Computer Science Student / Front-End Engineer / UX-VR Researcher",
+    profile_role: "Computer Science Master's Student / Front-End Engineer / UX-VR Researcher",
     summary_title: "Professional Summary",
     summary_body:
-      "Currently pursuing a degree in Computer Science at Shibaura Institute of Technology. I am passionate about software development, UX design, and VR technologies. My current research focuses on dynamic audio models to improve voice communication comfort in VR poster sessions.",
+      "Currently pursuing a Master's degree in Computer Science at Shibaura Institute of Technology, graduating in September 2027. I am passionate about software development, UX design, and VR technologies. My bachelor's research focused on dynamic audio models to improve voice communication comfort in VR poster sessions.",
     beenos_meta: "Front-End Engineer • Jan 2025 - Mar 2026 • Tokyo",
     beenos_1: "Developed dynamic applications with JavaScript (ES6+), HTML5, and CSS3.",
     beenos_2: "Improved UX through GTM-based behavior analysis and A/B testing.",
@@ -48,8 +48,10 @@ const translations = {
     project_4_body:
       "Implemented collaborative filtering methods and applied predictive analytics to medical datasets.",
     education_title: "Education",
+    education_master_school: "Shibaura Institute of Technology, Graduate School of Engineering and Science • Tokyo",
+    education_master_degree: "Master's in Computer Science (Expected Graduation: September 2027)",
     education_school: "Shibaura Institute of Technology • Tokyo",
-    education_degree: "Bachelor of Computer Science (Expected Graduation: 2025)",
+    education_degree: "Bachelor of Computer Science (Graduated: September 2025)",
     education_research: "Research: Kansei Engineering in VR, dynamic audio models for speech intelligibility and comfort.",
     skills_title: "Technical Skills",
     hobbies_title: "Hobbies",
@@ -74,15 +76,19 @@ const translations = {
     live_projects_title: "Live Projects",
     music_mute: "Mute music",
     music_unmute: "Play music",
+    music_hold_hint: "hold to choose a song",
+    music_panel_title: "Music",
+    music_shuffle: "Shuffle",
+    music_shuffle_hint: "A random song each time",
     theme_to_dark: "Switch to dark theme",
     theme_to_light: "Switch to light theme",
     welcome_eyebrow: "Welcome",
     welcome_title: "Hello, nice to meet you!",
     welcome_intro:
-      "I'm Aarif, a Computer Science student who builds web apps, AI tools and VR research. Thanks for stopping by. Here are a few projects you can try live right now — please check them out!",
+      "I'm Aarif, a Computer Science master's student who builds web apps, AI tools and VR research. Thanks for stopping by. Here are a few projects you can try live right now — please check them out!",
     welcome_enter: "Enter portfolio",
     welcome_see_all: "See all projects",
-    welcome_note: "Music starts when you enter. Mute it anytime with the speaker button.",
+    welcome_note: "Music starts when you enter. Tap the speaker to mute, or hold it to choose a song.",
     project_back: "← Back to Projects",
     project_highlights_title: "Highlights"
   },
@@ -95,13 +101,13 @@ const translations = {
     tagline: "コンピュータサイエンス • UX • VR • AI",
     hero_title: "コードとデザイン、没入型技術で人間中心のプロダクトを創る。",
     hero_intro:
-      "芝浦工業大学でコンピュータサイエンスを専攻しているアーリフ・スックサイです。Web開発、AIツール、VR研究プロトタイプを通して、人の体験を向上させることに取り組んでいます。",
+      "芝浦工業大学大学院でコンピュータサイエンスを専攻している修士課程のアーリフ・スックサイです。Web開発、AIツール、VR研究プロトタイプを通して、人の体験を向上させることに取り組んでいます。",
     hero_cta_work: "作品を見る",
     hero_cta_contact: "お問い合わせ",
-    profile_role: "コンピュータサイエンス学生 / フロントエンドエンジニア / UX・VR研究者",
+    profile_role: "コンピュータサイエンス修士課程 / フロントエンドエンジニア / UX・VR研究者",
     summary_title: "プロフィール概要",
     summary_body:
-      "芝浦工業大学でコンピュータサイエンスを学びながら、ソフトウェア開発、UXデザイン、VR技術に注力しています。現在はVRポスターセッションにおける音声コミュニケーション快適性向上のため、動的音響モデルを研究しています。",
+      "芝浦工業大学大学院の修士課程でコンピュータサイエンスを学んでおり、2027年9月に修了予定です。ソフトウェア開発、UXデザイン、VR技術に注力しています。学部では、VRポスターセッションにおける音声コミュニケーションの快適性を高める動的音響モデルを研究しました。",
     beenos_meta: "フロントエンドエンジニア • 2025年1月 - 2026年3月 • 東京",
     beenos_1: "JavaScript (ES6+)、HTML5、CSS3を用いた動的Webアプリを開発。",
     beenos_2: "GTMによる行動分析とA/Bテストを通じてUXを改善。",
@@ -124,8 +130,10 @@ const translations = {
     project_3_body: "スマートホーム向けに、周囲光をリアルタイム計測するIoTデバイスを設計。",
     project_4_body: "協調フィルタリングを実装し、医療系データセットへ推薦分析を適用。",
     education_title: "学歴",
+    education_master_school: "芝浦工業大学大学院 理工学研究科 • 東京",
+    education_master_degree: "コンピュータサイエンス 修士課程（2027年9月修了予定）",
     education_school: "芝浦工業大学 • 東京",
-    education_degree: "コンピュータサイエンス学士（2025年卒業予定）",
+    education_degree: "コンピュータサイエンス学士（2025年9月卒業）",
     education_research: "研究: VRにおける感性工学、音声明瞭度と快適性を高める動的音響モデル。",
     skills_title: "技術スキル",
     hobbies_title: "趣味",
@@ -149,15 +157,19 @@ const translations = {
     live_projects_title: "公開中のプロジェクト",
     music_mute: "音楽をミュート",
     music_unmute: "音楽を再生",
+    music_hold_hint: "長押しで曲を選択",
+    music_panel_title: "音楽",
+    music_shuffle: "シャッフル",
+    music_shuffle_hint: "毎回ランダムに再生",
     theme_to_dark: "ダークテーマに切り替え",
     theme_to_light: "ライトテーマに切り替え",
     welcome_eyebrow: "ようこそ",
     welcome_title: "こんにちは、はじめまして！",
     welcome_intro:
-      "コンピュータサイエンスを学びながら、Webアプリ、AIツール、VR研究に取り組んでいるアーリフです。ご訪問ありがとうございます。今すぐ試せる公開中のプロジェクトをいくつか紹介しますので、ぜひご覧ください！",
+      "大学院でコンピュータサイエンスを学びながら、Webアプリ、AIツール、VR研究に取り組んでいるアーリフです。ご訪問ありがとうございます。今すぐ試せる公開中のプロジェクトをいくつか紹介しますので、ぜひご覧ください！",
     welcome_enter: "ポートフォリオを見る",
     welcome_see_all: "すべてのプロジェクト",
-    welcome_note: "入ると音楽が流れます。スピーカーボタンでいつでもミュートできます。",
+    welcome_note: "入ると音楽が流れます。スピーカーボタンをタップでミュート、長押しで曲を選べます。",
     project_back: "← プロジェクト一覧に戻る",
     project_highlights_title: "ハイライト"
   }
@@ -489,19 +501,35 @@ function applyLanguage(lang) {
   localStorage.setItem("portfolio_lang", lang);
 }
 
-// Background music: loops at 30% volume, fades in, and remembers mute.
+// Background music: shuffles the songs in assets/audio at 30% volume.
+// The deploy workflow writes assets/audio/playlist.json from that folder,
+// so adding a song only takes dropping the file in and pushing.
 // Browsers only allow sound after the visitor interacts with the page,
 // so playback starts on the first click, tap or key press.
+// Tap the speaker to mute; hold it (or press the up arrow on it) to pick a song.
 const musicVolume = 0.3;
 const musicFadeMs = 3000;
+const musicDir = "./assets/audio/";
+const musicHoldMs = 500;
 const musicButton = document.getElementById("musicToggle");
-const music = new Audio("./assets/audio/background-music.mp3");
-music.loop = true;
+const music = new Audio();
 music.preload = "none";
 
 let musicMuted = localStorage.getItem("portfolio_music_muted") === "true";
+let musicChoice = localStorage.getItem("portfolio_music_choice") || "shuffle"; // "shuffle" or a file name
+let playlist = [];
+let playlistReady = false;
+let currentTrack = null;
+let pendingStart = false;
 let musicGain = null; // Web Audio gain, so the volume also applies on iPhone
 let fadeTimer = 0;
+
+function songTitle(file) {
+  return file
+    .replace(/\.[^.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
 
 function setMusicLevel(level) {
   if (musicGain) musicGain.gain.value = level;
@@ -512,12 +540,12 @@ function getMusicLevel() {
   return musicGain ? musicGain.gain.value : music.volume;
 }
 
-function fadeMusic(target, done) {
+function fadeMusic(target, done, duration = musicFadeMs) {
   clearInterval(fadeTimer);
   const start = getMusicLevel();
   const startTime = Date.now();
   fadeTimer = setInterval(() => {
-    const t = Math.min((Date.now() - startTime) / musicFadeMs, 1);
+    const t = Math.min((Date.now() - startTime) / duration, 1);
     setMusicLevel(start + (target - start) * t);
     if (t < 1) return;
     clearInterval(fadeTimer);
@@ -535,21 +563,47 @@ function setupMusicGain() {
   context.createMediaElementSource(music).connect(musicGain).connect(context.destination);
 }
 
+function pickNextTrack() {
+  if (musicChoice !== "shuffle") return musicChoice;
+  const others = playlist.filter((file) => file !== currentTrack);
+  const pool = others.length ? others : playlist;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function setTrack(file, resumeAt = 0) {
+  currentTrack = file;
+  music.pause();
+  music.src = musicDir + encodeURIComponent(file);
+  // A chosen song repeats; in shuffle the next song starts when this one ends.
+  music.loop = musicChoice !== "shuffle" || playlist.length === 1;
+  if (resumeAt) {
+    music.addEventListener("loadedmetadata", () => (music.currentTime = resumeAt), { once: true });
+  }
+  renderMusicPanel();
+}
+
+function playCurrent(fadeMs = musicFadeMs) {
+  setupMusicGain();
+  if (musicGain && musicGain.context.state === "suspended") musicGain.context.resume();
+  setMusicLevel(0);
+  music
+    .play()
+    .then(() => fadeMusic(musicVolume, null, fadeMs))
+    .catch(() => {}); // Still blocked: the next interaction tries again.
+}
+
 function startMusic() {
   if (musicMuted) return;
+  if (!playlistReady) {
+    pendingStart = true;
+    return;
+  }
   if (!music.paused) {
     fadeMusic(musicVolume); // Already playing (or fading out): bring it back up.
     return;
   }
-  setupMusicGain();
-  if (musicGain && musicGain.context.state === "suspended") musicGain.context.resume();
-  setMusicLevel(0);
-  const resumeAt = Number(sessionStorage.getItem("portfolio_music_time"));
-  if (resumeAt && music.currentTime === 0) music.currentTime = resumeAt;
-  music
-    .play()
-    .then(() => fadeMusic(musicVolume))
-    .catch(() => {}); // Still blocked: the next interaction tries again.
+  if (!currentTrack) setTrack(pickNextTrack());
+  playCurrent();
 }
 
 function stopMusic() {
@@ -558,24 +612,214 @@ function stopMusic() {
   });
 }
 
+function switchTrack(file) {
+  if (music.paused) {
+    setTrack(file);
+    playCurrent(1500);
+    return;
+  }
+  fadeMusic(0, () => {
+    setTrack(file);
+    playCurrent(1500);
+  }, 400);
+}
+
+music.addEventListener("ended", () => {
+  if (music.loop) return;
+  setTrack(pickNextTrack());
+  playCurrent(1500);
+});
+music.addEventListener("play", renderMusicPanel);
+music.addEventListener("pause", renderMusicPanel);
+
+async function loadPlaylist() {
+  try {
+    const response = await fetch(`${musicDir}playlist.json`, { cache: "no-cache" });
+    const files = response.ok ? await response.json() : [];
+    playlist = Array.isArray(files) ? files.filter((file) => typeof file === "string") : [];
+  } catch {
+    playlist = [];
+  }
+  if (!playlist.length) playlist = ["background-music.mp3"]; // e.g. opened from disk
+  if (musicChoice !== "shuffle" && !playlist.includes(musicChoice)) musicChoice = "shuffle";
+
+  // Carry on with the same song from the same spot after moving between pages.
+  const saved = JSON.parse(sessionStorage.getItem("portfolio_music_now") || "null");
+  if (saved && playlist.includes(saved.track) && (musicChoice === "shuffle" || musicChoice === saved.track)) {
+    setTrack(saved.track, saved.time);
+  }
+
+  playlistReady = true;
+  renderMusicPanel();
+  if (pendingStart) startMusic();
+}
+
+window.addEventListener("pagehide", () => {
+  if (!currentTrack) return;
+  sessionStorage.setItem(
+    "portfolio_music_now",
+    JSON.stringify({ track: currentTrack, time: music.currentTime })
+  );
+});
+
+// ----- Song picker panel -----
+let musicPanel = null;
+
+function musicText(key) {
+  const lang = document.documentElement.lang === "ja" ? "ja" : "en";
+  return translations[lang][key];
+}
+
+function createMusicOption(value, title, hint) {
+  const option = document.createElement("button");
+  option.type = "button";
+  option.className = "music-option";
+  option.dataset.value = value;
+  option.innerHTML = `
+    <span class="music-option-icon" aria-hidden="true"></span>
+    <span class="music-option-text"><strong></strong><span></span></span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  option.querySelector("strong").textContent = title;
+  option.querySelector(".music-option-text span").textContent = hint;
+  option.addEventListener("click", () => chooseMusic(value));
+  return option;
+}
+
+function renderMusicPanel() {
+  if (!musicPanel) return;
+  musicPanel.setAttribute("aria-label", musicText("music_panel_title"));
+  musicPanel.querySelector(".music-panel-title").textContent = musicText("music_panel_title");
+  const list = musicPanel.querySelector(".music-options");
+  list.replaceChildren(
+    createMusicOption("shuffle", musicText("music_shuffle"), musicText("music_shuffle_hint")),
+    ...playlist.map((file) => createMusicOption(file, songTitle(file), ""))
+  );
+  list.querySelectorAll(".music-option").forEach((option) => {
+    const value = option.dataset.value;
+    const chosen = value === musicChoice;
+    option.classList.toggle("is-chosen", chosen);
+    option.setAttribute("aria-pressed", String(chosen));
+    const playingThis = value === currentTrack && !music.paused && !musicMuted;
+    option.classList.toggle("is-playing", playingThis);
+    if (value === "shuffle") option.querySelector(".music-option-icon").textContent = "⇄";
+    else option.querySelector(".music-option-icon").textContent = "♪";
+  });
+}
+
+function openMusicPanel() {
+  if (!musicPanel) return;
+  renderMusicPanel();
+  musicPanel.classList.add("is-open");
+  musicButton.setAttribute("aria-expanded", "true");
+  const focusTarget =
+    musicPanel.querySelector(".music-option.is-chosen") || musicPanel.querySelector(".music-option");
+  if (focusTarget) focusTarget.focus({ preventScroll: true });
+}
+
+function closeMusicPanel(returnFocus) {
+  if (!musicPanel || !musicPanel.classList.contains("is-open")) return;
+  musicPanel.classList.remove("is-open");
+  musicButton.setAttribute("aria-expanded", "false");
+  if (returnFocus) musicButton.focus({ preventScroll: true });
+}
+
+function chooseMusic(value) {
+  musicChoice = value;
+  localStorage.setItem("portfolio_music_choice", value);
+  if (musicMuted) {
+    musicMuted = false;
+    localStorage.setItem("portfolio_music_muted", "false");
+    updateMusicButton();
+  }
+  if (value === "shuffle") {
+    if (!currentTrack || music.paused) switchTrack(pickNextTrack());
+    else music.loop = playlist.length === 1; // keep this song, then shuffle on
+  } else if (value !== currentTrack || music.paused) {
+    switchTrack(value);
+  } else {
+    music.loop = true;
+  }
+  renderMusicPanel();
+}
+
 function updateMusicButton() {
   if (!musicButton) return;
-  const lang = document.documentElement.lang === "ja" ? "ja" : "en";
   musicButton.classList.toggle("is-muted", musicMuted);
   musicButton.setAttribute("aria-pressed", String(musicMuted));
-  const label = translations[lang][musicMuted ? "music_unmute" : "music_mute"];
+  const label = musicText(musicMuted ? "music_unmute" : "music_mute");
   musicButton.setAttribute("aria-label", label);
-  musicButton.title = label;
+  musicButton.title = `${label} · ${musicText("music_hold_hint")}`;
+  renderMusicPanel();
 }
 
 if (musicButton) {
+  musicPanel = document.createElement("div");
+  musicPanel.className = "music-panel";
+  musicPanel.id = "musicPanel";
+  musicPanel.setAttribute("role", "dialog");
+  musicPanel.innerHTML = `<p class="music-panel-title"></p><div class="music-options"></div>`;
+  musicButton.after(musicPanel);
+  musicButton.setAttribute("aria-haspopup", "dialog");
+  musicButton.setAttribute("aria-expanded", "false");
+  musicButton.setAttribute("aria-controls", "musicPanel");
+
+  let holdTimer = 0;
+  let heldOpen = false;
+  const cancelHold = () => {
+    clearTimeout(holdTimer);
+    musicButton.classList.remove("is-holding");
+  };
+
+  musicButton.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    heldOpen = false;
+    musicButton.classList.add("is-holding");
+    holdTimer = setTimeout(() => {
+      heldOpen = true;
+      musicButton.classList.remove("is-holding");
+      if (navigator.vibrate) navigator.vibrate(15);
+      openMusicPanel();
+    }, musicHoldMs);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((type) =>
+    musicButton.addEventListener(type, cancelHold)
+  );
+  musicButton.addEventListener("contextmenu", (event) => event.preventDefault()); // long-press menu on phones
+
   musicButton.addEventListener("click", (event) => {
     event.stopPropagation();
+    if (heldOpen) {
+      heldOpen = false; // this click ends the hold that opened the panel
+      return;
+    }
+    if (musicPanel.classList.contains("is-open")) {
+      closeMusicPanel(false);
+      return;
+    }
     musicMuted = !musicMuted;
     localStorage.setItem("portfolio_music_muted", String(musicMuted));
     updateMusicButton();
     if (musicMuted) stopMusic();
     else startMusic();
+  });
+
+  musicButton.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      openMusicPanel();
+    }
+  });
+  musicPanel.addEventListener("keydown", (event) => {
+    const options = [...musicPanel.querySelectorAll(".music-option")];
+    const index = options.indexOf(document.activeElement);
+    if (event.key === "Escape") closeMusicPanel(true);
+    else if (event.key === "ArrowDown") options[Math.min(index + 1, options.length - 1)]?.focus();
+    else if (event.key === "ArrowUp") options[Math.max(index - 1, 0)]?.focus();
+    else return;
+    event.preventDefault();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!musicPanel.contains(event.target) && !musicButton.contains(event.target)) closeMusicPanel(false);
   });
 }
 
@@ -592,11 +836,7 @@ music.addEventListener("playing", () =>
   )
 );
 
-// Carry on from the same spot when moving between pages.
-window.addEventListener("pagehide", () => {
-  sessionStorage.setItem("portfolio_music_time", String(music.currentTime));
-});
-
+loadPlaylist();
 startMusic(); // Plays straight away if the browser allows it.
 
 // Theme: light or dark, saved per browser. The <head> script applies it early.

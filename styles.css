@@ -525,6 +525,12 @@ ul {
 
 /* ---------- Education ---------- */
 
+.edu-list {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 68ch;
+}
+
 .edu-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -984,6 +990,182 @@ body.welcome-open {
 
 .music-toggle.is-muted {
   color: var(--muted, #8a7f78);
+}
+
+.music-toggle {
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.music-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.music-toggle.is-holding::after {
+  animation: musicHold 0.5s linear forwards;
+}
+
+@keyframes musicHold {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.music-panel {
+  position: fixed;
+  right: 1.2rem;
+  bottom: calc(1.2rem + 46px + 0.7rem);
+  z-index: 51;
+  width: min(320px, calc(100vw - 2.4rem));
+  max-height: min(420px, calc(100vh - 7rem));
+  overflow-y: auto;
+  padding: 0.9rem 0.6rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s;
+}
+
+.music-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.music-panel-title {
+  margin: 0 0.6rem 0.5rem;
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.music-options {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.music-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.music-option:hover,
+.music-option:focus-visible {
+  background: var(--surface-alt);
+  outline: none;
+}
+
+.music-option.is-chosen {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.music-option-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.music-option-text {
+  display: grid;
+  min-width: 0;
+}
+
+.music-option-text strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.music-option-text span {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.music-option-text span:empty {
+  display: none;
+}
+
+.music-bars {
+  margin-left: auto;
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.music-option.is-playing .music-bars {
+  display: flex;
+}
+
+.music-bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: musicBars 0.9s ease-in-out infinite;
+}
+
+.music-bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.music-bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes musicBars {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.music-bars i {
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-panel {
+    transition: none;
+  }
+
+  .music-bars i {
+    animation: none;
+  }
 }
 
 /* ---------- Scroll arrival animation ---------- */
